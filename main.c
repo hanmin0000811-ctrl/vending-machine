@@ -56,6 +56,24 @@ void give_change(void) {
     }
 }
 
+void buy(int n) {
+    Product *p = &items[n];
+    if (p->stock == 0) {
+        printf("품절입니다.\n");
+        return;
+    }
+    if (money < p->price) {
+        printf("금액이 부족합니다. (%d원 부족)\n", p->price - money);
+        return;
+    }
+    money -= p->price;
+    p->stock--;
+    p->sold++;
+    total += p->price;
+    printf("%s 구매 완료!\n", p->name);
+    if (money > 0) give_change();
+}
+
 int main(void) {
     char c;
     init_items();
@@ -74,6 +92,7 @@ int main(void) {
             printf("종료합니다.\n");
             break;
         }
+        else if (c >= '1' && c <= '0' + N) buy(c - '1');
         else printf("잘못된 입력입니다.\n");
     }
     return 0;
