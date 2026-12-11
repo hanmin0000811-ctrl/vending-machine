@@ -110,6 +110,28 @@ void show_sales(void) {
     printf("총 매출: %d원\n", total);
 }
 
+void admin_mode(void) {
+    int pw, n, amount;
+    printf("비밀번호: ");
+    scanf("%d", &pw);
+    if (pw != 1234) {
+        printf("비밀번호가 틀렸습니다.\n");
+        return;
+    }
+    printf("재고를 채울 상품 번호(1~%d): ", N);
+    scanf("%d", &n);
+    if (n < 1 || n > N) {
+        printf("잘못된 번호입니다.\n");
+        return;
+    }
+    printf("추가 수량: ");
+    scanf("%d", &amount);
+    if (amount > 0) {
+        items[n - 1].stock += amount;
+        printf("%s 재고: %d개\n", items[n - 1].name, items[n - 1].stock);
+    }
+}
+
 int main(void) {
     char c;
     init_items();
@@ -130,6 +152,7 @@ int main(void) {
             money = 0;
             printf("자판기가 초기화되었습니다.\n");
         }
+        else if (c == 'm') admin_mode();
         else if (c == 'q') {
             give_change();
             save_data();
