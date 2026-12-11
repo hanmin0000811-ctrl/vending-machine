@@ -27,6 +27,33 @@ void init_items(void) {
     total = 0;
 }
 
+void load_data(void) {
+    FILE *f = fopen("products.txt", "r");
+    if (f == NULL) return;
+    fscanf(f, "%d", &total);
+    for (int i = 0; i < N; i++) {
+        fscanf(f, "%29s %d %d %d", items[i].name, &items[i].price, &items[i].stock, &items[i].sold);
+    }
+    fclose(f);
+}
+
+void save_data(void) {
+    FILE *f = fopen("products.txt", "w");
+    if (f == NULL) return;
+    fprintf(f, "%d\n", total);
+    for (int i = 0; i < N; i++) {
+        fprintf(f, "%s %d %d %d\n", items[i].name, items[i].price, items[i].stock, items[i].sold);
+    }
+    fclose(f);
+}
+
+void write_log(char *name, int price) {
+    FILE *f = fopen("log.txt", "a");
+    if (f == NULL) return;
+    fprintf(f, "%s %d원\n", name, price);
+    fclose(f);
+}
+
 void show_menu(void) {
     printf("\n===== 자판기 =====\n");
     for (int i = 0; i < N; i++) {
@@ -70,6 +97,7 @@ void buy(int n) {
     p->stock--;
     p->sold++;
     total += p->price;
+    write_log(p->name, p->price);
     printf("%s 구매 완료!\n", p->name);
     if (money > 0) give_change();
 }
@@ -85,6 +113,7 @@ void show_sales(void) {
 int main(void) {
     char c;
     init_items();
+    load_data();
 
     while (1) {
         show_menu();
@@ -103,6 +132,7 @@ int main(void) {
         }
         else if (c == 'q') {
             give_change();
+            save_data();
             printf("종료합니다.\n");
             break;
         }
