@@ -42,9 +42,39 @@ void show_menu(void) {
     printf("선택: ");
 }
 
+void give_change(void) {
+    int coins[4] = {500, 100, 50, 10};
+    if (money == 0) {
+        printf("반환할 돈이 없습니다.\n");
+        return;
+    }
+    printf("%d원 반환\n", money);
+    for (int i = 0; i < 4; i++) {
+        int count = money / coins[i];
+        if (count > 0) printf("  %d원 x %d개\n", coins[i], count);
+        money = money % coins[i];
+    }
+}
+
 int main(void) {
     char c;
     init_items();
-    show_menu();
+
+    while (1) {
+        show_menu();
+        scanf(" %c", &c);
+
+        if (c == 'a') money += 10;
+        else if (c == 'b') money += 50;
+        else if (c == 'c') money += 100;
+        else if (c == 'd') money += 500;
+        else if (c == 'r') give_change();
+        else if (c == 'q') {
+            give_change();
+            printf("종료합니다.\n");
+            break;
+        }
+        else printf("잘못된 입력입니다.\n");
+    }
     return 0;
 }
