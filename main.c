@@ -74,6 +74,14 @@ void buy(int n) {
     if (money > 0) give_change();
 }
 
+void show_sales(void) {
+    printf("\n===== 매출 =====\n");
+    for (int i = 0; i < N; i++) {
+        printf("%-10s %d개 판매, %d원\n", items[i].name, items[i].sold, items[i].sold * items[i].price);
+    }
+    printf("총 매출: %d원\n", total);
+}
+
 int main(void) {
     char c;
     init_items();
@@ -87,6 +95,12 @@ int main(void) {
         else if (c == 'c') money += 100;
         else if (c == 'd') money += 500;
         else if (c == 'r') give_change();
+        else if (c == 's') show_sales();
+        else if (c == 'x') {
+            init_items();
+            money = 0;
+            printf("자판기가 초기화되었습니다.\n");
+        }
         else if (c == 'q') {
             give_change();
             printf("종료합니다.\n");
